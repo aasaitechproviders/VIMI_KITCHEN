@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b2a">
+<title>VIMI KITCHEN | Fresh Food. Stronger You.</title>
+<style>
+:root{--green:#176b45;--deep:#123b2a;--lime:#d9f26b;--cream:#f7f8f2;--ink:#17251d;--muted:#6c796f;--line:#e5e9e1;--white:#fff;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{background:var(--deep);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #102c1d22}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none}.mark{width:42px;height:42px;border-radius:14px;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-weight:950;font-size:20px}.brand strong{display:block;font-size:18px;letter-spacing:.7px}.brand small{color:#c9d8ce;font-size:11px;letter-spacing:1.2px}.nav-actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750;transition:.15s}.btn-primary{background:var(--lime);color:var(--deep)}.btn-dark{background:var(--deep);color:white}.btn-outline{background:transparent;border:1px solid #ffffff55;color:white}.btn-light{background:white;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{background:linear-gradient(115deg,#123b2a 0%,#1d6845 70%,#2d8055 100%);color:white;padding:62px 0 58px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:-90px;top:-150px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}.hero-inner{position:relative;z-index:1;max-width:720px}.eyebrow{color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-2px;margin:14px 0}.hero p{color:#dce9df;max-width:560px;font-size:17px}.hero .btn{margin-top:12px}.slots{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.slot-chip{border:1px solid #ffffff3b;background:#ffffff12;border-radius:12px;padding:10px 14px;font-size:13px}.slot-chip b{color:var(--lime)}
+main{padding:38px 0 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.7px}.section-head p{margin:4px 0 0;color:var(--muted)}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 24px #173d2410}.product-art{height:135px;border-radius:13px;background:linear-gradient(135deg,#eef5e8,#f9f7e9);display:grid;place-items:center;font-size:64px;margin-bottom:15px}.product h3{margin:0;font-size:18px}.product .desc{color:var(--muted);font-size:13px;min-height:38px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.price{font-size:20px;font-weight:850}.price small{font-size:12px;color:var(--muted);font-weight:500}.add{background:var(--deep);color:white;border:0;border-radius:10px;padding:9px 15px;font-weight:750}
+.order-area{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:42px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 24px #173d2410}.panel h2,.panel h3{margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #dce3da;border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4515}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cart-line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:7px;width:27px;height:27px}.total{display:flex;justify-content:space-between;font-weight:850;font-size:19px;padding:17px 0}.hint{background:#f0f6e9;border-radius:10px;padding:11px 13px;color:#36543d;font-size:12px;margin:12px 0}.status{padding:12px;border-radius:10px;margin:12px 0;font-size:13px;display:none}.status.ok{display:block;background:#eaf7ed;color:#176b45}.status.err{display:block;background:#fff0ed;color:#a52a1a}
+footer{background:#102f21;color:#d4e1d7;padding:28px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.muted{color:var(--muted)}
+.modal-back{position:fixed;inset:0;background:#06170dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-back.show{display:flex}.modal{background:white;border-radius:18px;padding:24px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f1f3ef;border-radius:9px;width:34px;height:34px}.admin-shell{display:none;padding:35px 0 70px}.admin-shell.show{display:block}.customer-shell.hide{display:none}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{padding:17px;background:white;border:1px solid var(--line);border-radius:14px}.stat b{font-size:25px;display:block}.admin-table{width:100%;border-collapse:collapse;font-size:13px}.admin-table th,.admin-table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}.admin-table th{color:var(--muted);font-size:11px;text-transform:uppercase}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}.tag{display:inline-block;background:#edf5e9;color:#23613c;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:800}
+@media(max-width:760px){.products{grid-template-columns:1fr 1fr}.order-area{grid-template-columns:1fr}.hero{padding:45px 0}.admin-grid{grid-template-columns:1fr 1fr}.nav{height:64px}.brand small{display:none}}
+@media(max-width:480px){.products{grid-template-columns:1fr}.two{grid-template-columns:1fr}.nav-actions .btn-outline{display:none}.hero h1{letter-spacing:-1px}.section-head{align-items:start;flex-direction:column}.admin-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#" onclick="showCustomer();return false"><span class="mark">V</span><span><strong>VIMI KITCHEN</strong><small>FRESH FOOD. STRONGER YOU.</small></span></a>
+<div class="nav-actions"><button class="btn btn-outline" onclick="openMyOrders()">My Orders</button><button class="btn btn-primary" onclick="scrollToOrder()">Order Now</button></div>
+</div></header>
+
+<div id="customerShell" class="customer-shell">
+<section class="hero"><div class="wrap hero-inner">
+<div class="eyebrow">Fresh essentials, delivered on time</div><h1>Fuel your day.<br>Eat fresh. Stay strong.</h1>
+<p>Quality chicken, milk and eggs for your everyday nutrition. Choose your delivery date and convenient time slot.</p>
+<button class="btn btn-primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">Explore Products →</button>
+<div class="slots"><div class="slot-chip">☀️ Morning delivery <b>7:00 AM</b> · Order before 5:00 AM</div><div class="slot-chip">🌙 Evening delivery <b>5:00 PM</b> · Order before 3:00 PM</div></div>
+</div></section>
+<main class="wrap">
+<section id="productsSection"><div class="section-head"><div><h2>Fresh picks for you</h2><p>Choose your essentials and add them to your cart.</p></div><span class="tag">NO ONLINE PAYMENT</span></div>
+<div id="products" class="products">
+<div class="product"><div class="product-art">🍗</div><h3>Fresh Chicken</h3><p class="desc">Freshly prepared chicken. Select your preferred quantity.</p><div class="price-row"><span class="price">₹220 <small>/ kg</small></span><button class="add" onclick="addCart('chicken')">Add +</button></div></div>
+<div class="product"><div class="product-art">🥛</div><h3>Fresh Milk</h3><p class="desc">Fresh milk for your daily nutrition.</p><div class="price-row"><span class="price">₹35 <small>/ 500 ml</small></span><button class="add" onclick="addCart('milk')">Add +</button></div></div>
+<div class="product"><div class="product-art">🥚</div><h3>Farm Eggs</h3><p class="desc">Everyday eggs for your protein needs.</p><div class="price-row"><span class="price">₹7 <small>/ egg</small></span><button class="add" onclick="addCart('eggs')">Add +</button></div></div>
+</div></section>
+
+<section class="order-area" id="orderSection">
+<div class="panel"><h2>Your delivery details</h2><p class="sub">Enter your details and choose a delivery date and slot.</p>
+<div class="field"><label>Mobile number *</label><input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div>
+<div class="field"><label>Your name *</label><input id="customerName" placeholder="Enter your name"></div>
+<div class="field"><label>Delivery address *</label><textarea id="address" rows="2" placeholder="House no, street, area, landmark"></textarea></div>
+<div class="two"><div class="field"><label>Delivery date *</label><input id="deliveryDate" type="date"></div><div class="field"><label>Delivery slot *</label><select id="deliverySlot"><option value="morning">Morning – 7:00 AM</option><option value="evening">Evening – 5:00 PM</option></select></div></div>
+<div class="field"><label>Order note (optional)</label><input id="note" placeholder="Any special instructions"></div>
+<div class="hint" id="cutoffHint">Morning orders close at 5:00 AM. Evening orders close at 3:00 PM.</div>
+<div id="orderStatus" class="status"></div>
+<button class="btn btn-dark" style="width:100%" onclick="placeOrder()">Place Order – No Payment</button>
+</div>
+<div class="panel"><h2>Your cart <span id="cartCount" class="tag">0 items</span></h2><p class="sub">Review your selected products.</p><div id="cartItems"><p class="muted">Your cart is empty. Add products to get started.</p></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div><p class="muted" style="font-size:12px">Payment is not collected online. Payment/delivery arrangements will be confirmed separately.</p></div>
+</section>
+</main>
+</div>
+
+<section id="adminShell" class="admin-shell"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow" style="color:var(--green)">VIMI KITCHEN</div><h2>Admin dashboard</h2><p>Manage incoming orders and product availability.</p></div><button class="btn btn-light" onclick="adminLogout()">Logout</button></div>
+<div class="admin-grid"><div class="stat"><span class="muted">Total orders loaded</span><b id="statTotal">0</b></div><div class="stat"><span class="muted">Pending</span><b id="statPending">0</b></div><div class="stat"><span class="muted">Delivered</span><b id="statDelivered">0</b></div></div>
+<div class="panel" style="margin-bottom:16px"><div class="section-head"><div><h3>Product management</h3><p class="sub">Update product prices or availability.</p></div><button class="btn btn-dark" onclick="loadAdmin()">Refresh</button></div><div id="adminProducts"></div></div>
+<div class="panel"><h3>Orders</h3><p class="sub">Latest orders from customers.</p><div class="table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Delivery</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="adminOrders"><tr><td colspan="6">Login to load orders.</td></tr></tbody></table></div></div>
+</div></section>
+
+<div id="loginModal" class="modal-back"><div class="modal"><div class="modal-head"><h2 id="loginTitle">Continue with phone</h2><button class="close" onclick="closeModal()">✕</button></div><p id="loginDesc" class="sub">Enter your mobile number to continue. No OTP is required.</p>
+<div class="field"><label>Phone number</label><input id="loginPhone" type="tel" maxlength="10" placeholder="10-digit mobile number"></div>
+<div id="adminPinWrap" class="field" style="display:none"><label>Admin PIN</label><input id="adminPin" type="password" inputmode="numeric" placeholder="Enter admin PIN"></div>
+<div id="loginError" class="status"></div><button id="loginAction" class="btn btn-dark" style="width:100%" onclick="doLogin()">Continue</button>
+</div></div>
+<div id="successModal" class="modal-back"><div class="modal"><div class="modal-head"><h2>Order received!</h2><button class="close" onclick="closeSuccess()">✕</button></div><div id="successDetails"></div><p class="hint">Save your order access code. You will need it to view this order later on this device or another device.</p><button class="btn btn-dark" style="width:100%" onclick="closeSuccess()">Done</button></div></div>
+<footer><div class="wrap foot"><div><b>VIMI KITCHEN</b><br>Fresh Food. Stronger You.</div><div>Fresh Chicken · Milk · Eggs<br>Orders are confirmed subject to availability.</div></div></footer>
+
+<script>
+/* Set this to your deployed AWS Lambda Function URL after backend deployment. */
+const API_BASE = "PASTE_YOUR_LAMBDA_FUNCTION_URL_HERE";
+const ADMIN_PHONE_DISPLAY = "Admin access";
+const DEFAULT_PRODUCTS = [
+ {id:"chicken",name:"Fresh Chicken",unit:"kg",price:220,emoji:"🍗",description:"Freshly prepared chicken.",active:true},
+ {id:"milk",name:"Fresh Milk",unit:"500 ml",price:35,emoji:"🥛",description:"Fresh milk for daily nutrition.",active:true},
+ {id:"eggs",name:"Farm Eggs",unit:"egg",price:7,emoji:"🥚",description:"Everyday farm eggs.",active:true}
+];
+let products = [...DEFAULT_PRODUCTS], cart = {}, loginMode = "customer", adminToken = "";
+const $ = id => document.getElementById(id);
+const money = n => "₹" + Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+function apiReady(){return API_BASE.startsWith("https://") && !API_BASE.includes("PASTE_")}
+async function api(path,options={}) {
+ if(!apiReady()) throw new Error("Backend is not connected yet. Set API_BASE in index.html after deploying Lambda.");
+ const headers={"Content-Type":"application/json",...(options.headers||{})};
+ if(adminToken) headers.Authorization="Bearer "+adminToken;
+ const res=await fetch(API_BASE.replace(/\/$/,"")+path,{...options,headers});
+ const data=await res.json().catch(()=>({message:"Unexpected server response"}));
+ if(!res.ok) throw new Error(data.message||"Request failed");
+ return data;
+}
+function renderProducts(){
+ $("products").innerHTML=products.filter(p=>p.active!==false).map(p=>`<article class="product"><div class="product-art">${p.emoji||"🥗"}</div><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||"Fresh quality product.")}</p><div class="price-row"><span class="price">${money(p.price)} <small>/ ${esc(p.unit)}</small></span><button class="add" onclick="addCart('${p.id}')">Add +</button></div></article>`).join("")||"<p>No products available right now.</p>";
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;cart[id]=(cart[id]||0)+1;renderCart();}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart();}
+function renderCart(){
+ const lines=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{p,q}:null}).filter(Boolean);
+ $("cartCount").textContent=lines.reduce((s,x)=>s+x.q,0)+" items";
+ $("cartItems").innerHTML=lines.length?lines.map(({p,q})=>`<div class="cart-line"><div><b>${esc(p.name)}</b><br><small class="muted">${money(p.price)} / ${esc(p.unit)}</small></div><div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><b>${q}</b><button onclick="changeQty('${p.id}',1)">+</button></div><b>${money(p.price*q)}</b></div>`).join(""):"<p class='muted'>Your cart is empty. Add products to get started.</p>";
+ $("cartTotal").textContent=money(lines.reduce((s,x)=>s+x.p.price*x.q,0));
+}
+function scrollToOrder(){$("orderSection").scrollIntoView({behavior:"smooth"});}
+function localDate(d=new Date()){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
+function cutoffInfo(date,slot){
+ const [y,m,day]=date.split("-").map(Number);const delivery=new Date(y,m-1,day,slot==="morning"?7:17,0,0);const cutoff=new Date(delivery.getTime()-2*60*60*1000);
+ return {delivery,cutoff,closed:new Date()>=cutoff};
+}
+function updateCutoff(){
+ const date=$("deliveryDate").value,slot=$("deliverySlot").value;if(!date)return;
+ const {cutoff,closed}=cutoffInfo(date,slot);
+ $("cutoffHint").textContent=`Orders for this slot close at ${slot==="morning"?"5:00 AM":"3:00 PM"} on ${date}. `+(closed?"This slot is closed. Please choose another date or slot.":"This slot is available.");
+ $("cutoffHint").style.background=closed?"#fff0ed":"#f0f6e9";
+}
+function showStatus(msg,type="err"){const el=$("orderStatus");el.textContent=msg;el.className="status "+type;}
+async function placeOrder(){
+ try{
+  const phone=$("phone").value.trim(),name=$("customerName").value.trim(),address=$("address").value.trim(),date=$("deliveryDate").value,slot=$("deliverySlot").value;
+  if(!/^\d{10}$/.test(phone))throw new Error("Enter a valid 10-digit mobile number.");
+  if(!name||!address||!date)throw new Error("Please enter your name, address and delivery date.");
+  const lines=Object.entries(cart).map(([id,quantity])=>({productId:id,quantity})).filter(x=>x.quantity>0);
+  if(!lines.length)throw new Error("Your cart is empty.");
+  if(date<localDate())throw new Error("Please select today or a future date.");
+  const check=cutoffInfo(date,slot);if(check.closed)throw new Error("This delivery slot is closed. Please select another slot or date.");
+  const payload={phone,name,address,deliveryDate:date,deliverySlot:slot,note:$("note").value.trim(),items:lines};
+  const result=await api("/orders",{method:"POST",body:JSON.stringify(payload)});
+  const record={orderId:result.order.orderId,accessCode:result.order.accessCode};
+  const key="vimi_orders_"+phone;const saved=JSON.parse(localStorage.getItem(key)||"[]");saved.unshift(record);localStorage.setItem(key,JSON.stringify(saved));
+  $("successDetails").innerHTML=`<p>Your order has been placed successfully.</p><p><b>Order ID:</b> ${esc(result.order.orderId)}</p><p><b>Access code:</b> <span style="font-size:22px;color:var(--green)">${esc(result.order.accessCode)}</span></p><p><b>Delivery:</b> ${esc(date)} · ${slot==="morning"?"7:00 AM":"5:00 PM"}</p><p><b>Total:</b> ${money(result.order.total)}</p>`;
+  $("successModal").classList.add("show");cart={};renderCart();showStatus("Order placed successfully!","ok");
+ }catch(e){showStatus(e.message);}
+}
+function openModal(mode="customer"){loginMode=mode;$("loginPhone").value="";$("adminPin").value="";$("loginError").className="status";$("adminPinWrap").style.display=mode==="admin"?"flex":"none";$("loginTitle").textContent=mode==="admin"?"Admin login":"Continue with phone";$("loginDesc").textContent=mode==="admin"?"Enter your authorized admin phone number and PIN.":"Enter your mobile number to continue. No OTP is required.";$("loginAction").textContent=mode==="admin"?"Login to dashboard":"Continue";$("loginModal").classList.add("show");}
+function closeModal(){$("loginModal").classList.remove("show");}
+function closeSuccess(){$("successModal").classList.remove("show");}
+function doLogin(){const phone=$("loginPhone").value.trim();if(!/^\d{10}$/.test(phone)){$("loginError").textContent="Enter a valid 10-digit mobile number.";$("loginError").className="status err";return;}
+ if(loginMode==="admin"){adminLogin(phone,$("adminPin").value);return;}
+ $("phone").value=phone;closeModal();scrollToOrder();}
+async function adminLogin(phone,pin){try{const r=await api("/admin/login",{method:"POST",body:JSON.stringify({phone,pin})});adminToken=r.token;localStorage.setItem("vimi_admin_token",adminToken);closeModal();showAdmin();await loadAdmin();}catch(e){$("loginError").textContent=e.message;$("loginError").className="status err";}}
+function showAdmin(){$("customerShell").classList.add("hide");$("adminShell").classList.add("show");}
+function showCustomer(){$("adminShell").classList.remove("show");$("customerShell").classList.remove("hide");}
+function adminLogout(){adminToken="";localStorage.removeItem("vimi_admin_token");showCustomer();}
+async function loadAdmin(){
+ try{const [o,p]=await Promise.all([api("/admin/orders"),api("/admin/products")]);products=p.products;renderAdminProducts(p.products);renderAdminOrders(o.orders);$("statTotal").textContent=o.orders.length;$("statPending").textContent=o.orders.filter(x=>x.status==="Pending").length;$("statDelivered").textContent=o.orders.filter(x=>x.status==="Delivered").length;}
+ catch(e){alert(e.message);if(e.message.toLowerCase().includes("token")||e.message.toLowerCase().includes("unauthorized"))adminLogout();}
+}
+function renderAdminProducts(list){$("adminProducts").innerHTML=`<div class="table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Price (₹)</th><th>Available</th><th>Action</th></tr></thead><tbody>${list.map(p=>`<tr><td>${esc(p.name)} (${esc(p.unit)})</td><td><input id="price_${p.id}" type="number" min="0" value="${p.price}" style="width:90px;padding:7px;border:1px solid #ddd;border-radius:7px"></td><td><input id="active_${p.id}" type="checkbox" ${p.active!==false?"checked":""}></td><td><button class="btn btn-dark" style="padding:7px 10px" onclick="saveProduct('${p.id}')">Save</button></td></tr>`).join("")}</tbody></table></div>`;}
+async function saveProduct(id){try{await api("/admin/products/"+id,{method:"PATCH",body:JSON.stringify({price:Number($("price_"+id).value),active:$("active_"+id).checked})});await loadAdmin();alert("Product updated.");}catch(e){alert(e.message);}}
+function renderAdminOrders(list){$("adminOrders").innerHTML=list.length?list.map(o=>`<tr><td><b>${esc(o.orderId)}</b><br><small>${esc(o.createdAt||"")}</small></td><td>${esc(o.name)}<br>${esc(o.phone)}<br><small>${esc(o.address)}</small></td><td>${esc(o.deliveryDate)}<br>${o.deliverySlot==="morning"?"7:00 AM":"5:00 PM"}</td><td>${o.items.map(i=>`${esc(i.name)} × ${i.quantity}`).join("<br>")}</td><td>${money(o.total)}</td><td><select onchange="updateOrder('${o.orderId}',this.value)">${["Pending","Confirmed","Preparing","Out for delivery","Delivered","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join(""):"<tr><td colspan='6'>No orders yet.</td></tr>";}
+async function updateOrder(id,status){try{await api("/admin/orders/"+id,{method:"PATCH",body:JSON.stringify({status})});}catch(e){alert(e.message);loadAdmin();}}
+function openMyOrders(){openModal("customer");$("loginTitle").textContent="Find an order";$("loginDesc").textContent="Enter the phone number used for your order. You will need the order ID and access code saved after placing it to view an order."; $("loginAction").textContent="Continue";}
+async function findMyOrders(){const phone=$("loginPhone").value.trim();if(!/^\d{10}$/.test(phone))throw new Error("Enter a valid phone number.");const saved=JSON.parse(localStorage.getItem("vimi_orders_"+phone)||"[]");if(!saved.length)throw new Error("No saved orders on this device. Use the order ID and access code from your confirmation to retrieve an order.");const results=[];for(const x of saved){try{const r=await api("/orders/"+encodeURIComponent(x.orderId)+"?phone="+encodeURIComponent(phone)+"&accessCode="+encodeURIComponent(x.accessCode));results.push(r.order);}catch{}}
+ if(!results.length)throw new Error("Could not retrieve saved orders. Check your internet connection.");$("loginError").innerHTML=results.map(o=>`<b>${esc(o.orderId)}</b> · ${esc(o.deliveryDate)} · ${esc(o.status)} · ${money(o.total)}`).join("<br>");$("loginError").className="status ok";}
+$("loginAction").addEventListener("click",async()=>{if(loginMode==="customer"&&$("loginTitle").textContent==="Find an order"){try{await findMyOrders();}catch(e){$("loginError").textContent=e.message;$("loginError").className="status err";}}});
+async function loadPublicProducts(){
+ try { const r=await api("/products"); products=r.products; renderProducts(); renderCart(); }
+ catch(e) { console.info("Using starter product list until backend is connected:",e.message); }
+}
+function adminEntry(){openModal("admin");}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeSuccess();}});
+$("deliveryDate").min=localDate();$("deliveryDate").value=localDate();$("deliveryDate").addEventListener("change",updateCutoff);$("deliverySlot").addEventListener("change",updateCutoff);updateCutoff();renderProducts();renderCart();
+adminToken=localStorage.getItem("vimi_admin_token")||"";\nloadPublicProducts();
+// Admin access is intentionally not linked from the public navigation. Open the admin login using #admin.
+if(location.hash==="#admin")adminEntry();
+</script>
+</body>
+</html>
