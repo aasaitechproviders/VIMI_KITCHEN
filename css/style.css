@@ -362,3 +362,4 @@ h1,h2,h3{text-wrap:balance}
 p,.desc,.sub{text-wrap:pretty}
 @media(max-width:560px){.hero-actions .btn{flex:1 1 100%}}
 @media(max-width:360px){.nav-actions .btn-outline .ico{display:none}.brand{gap:var(--s2)}.brand strong{font-size:13px}.nav-actions{gap:6px}}
+@media(max-width:480px){.wide-only{display:none}.narrow-only{display:inline}}
