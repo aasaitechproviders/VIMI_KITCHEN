@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d9f26b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23123b2a'%3EV%3C/text%3E%3C/svg%3E">
 <style>
 :root{--green:#176b45;--deep:#123b2a;--lime:#d9f26b;--cream:#f7f8f2;--ink:#17251d;--muted:#6c796f;--line:#e5e9e1;--white:#fff;--danger:#b42318;--amber:#9a6700}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 20px}
 a{color:var(--green)}
 header{background:var(--deep);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #102c1d22}
@@ -35,7 +35,7 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:14px;colo
 .tag{display:inline-block;background:#edf5e9;color:#23613c;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:800;white-space:nowrap}.tag.red{background:#fff0ed;color:var(--danger)}.tag.amber{background:#fff7e0;color:var(--amber)}.tag.blue{background:#e8f0fe;color:#1a56b0}.tag.grey{background:#f1f3ef;color:#555}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(150%);background:var(--ink);color:white;padding:12px 18px;border-radius:12px;font-size:14px;z-index:40;transition:.25s;max-width:min(92vw,480px);text-align:center;box-shadow:0 8px 30px #0004}.toast{opacity:0;visibility:hidden}.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;bottom:90px}.toast.err{background:var(--danger)}
 /* admin */
-.admin-shell{display:none;padding:35px 0 70px}.admin-shell.show{display:block}.customer-shell.hide{display:none}.admin-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}.stat{padding:15px;background:white;border:1px solid var(--line);border-radius:14px}.stat b{font-size:23px;display:block}.stat span{font-size:12px}
+.admin-shell{padding:35px 0 70px}body[data-view=admin] .shop-only,body[data-view=shop] .admin-only{display:none!important}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}a.tab{text-decoration:none}.login-page{display:grid;place-items:center;min-height:62vh}.login-card{width:min(420px,100%)}.admin-pill{background:var(--lime);color:var(--deep);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:850;letter-spacing:.5px}footer .admin-link{margin-top:12px;border-color:#ffffff40;color:#d4e1d7}.admin-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}.stat{padding:15px;background:white;border:1px solid var(--line);border-radius:14px}.stat b{font-size:23px;display:block}.stat span{font-size:12px}
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:8px 0 18px}.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:750;color:var(--muted)}.tab.active{color:var(--deep);border-color:var(--green)}.tab-pane{display:none}.tab-pane.show{display:block}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.filters .field{margin:0}.filters input,.filters select{padding:9px 11px}
 .admin-table{width:100%;border-collapse:collapse;font-size:13px}.admin-table th,.admin-table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}.admin-table th{color:var(--muted);font-size:11px;text-transform:uppercase}.admin-table select{padding:6px;border:1px solid #ddd;border-radius:7px;max-width:150px}.admin-table tr.cancelled td{opacity:.55}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}
@@ -53,11 +53,12 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:14px;colo
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#" onclick="showCustomer();return false"><span class="mark">V</span><span><strong id="brandName">VIMI KITCHEN</strong><small>FRESH FOOD. STRONGER YOU.</small></span></a>
-<div class="nav-actions"><button class="btn btn-outline" onclick="openMyOrders()"><span class="wide-only">My </span>Orders</button><button class="btn btn-primary" onclick="scrollToOrder()"><span class="wide-only">Order Now</span><span class="narrow-only">🛒 Cart</span><span id="navCount" class="count-badge" style="display:none">0</span></button></div>
+<a class="brand" id="brandLink" href="#/"><span class="mark">V</span><span><strong id="brandName">VIMI KITCHEN</strong><small>FRESH FOOD. STRONGER YOU.</small></span></a>
+<div class="nav-actions shop-only"><a class="btn btn-outline" href="#/my-orders"><span class="wide-only">My </span>Orders</a><a class="btn btn-primary" href="#/cart"><span class="wide-only">Order Now</span><span class="narrow-only">🛒 Cart</span><span id="navCount" class="count-badge" style="display:none">0</span></a></div>
+<div class="nav-actions admin-only"><span class="admin-pill">ADMIN</span><a class="btn btn-outline" href="#/">View shop</a><button id="logoutBtn" class="btn btn-primary" onclick="adminLogout()" hidden>Logout</button></div>
 </div></header>
 
-<div id="customerShell" class="customer-shell">
+<div id="customerShell" class="customer-shell shop-only">
 <div id="notice" class="notice"></div>
 <section class="hero"><div class="wrap hero-inner">
 <div class="eyebrow">Fresh essentials, delivered on time</div><h1>Fuel your day.<br>Eat fresh. Stay strong.</h1>
@@ -93,12 +94,19 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:14px;colo
 </div>
 </section>
 </main>
-<div id="mobileBar" class="mobile-bar" onclick="scrollToOrder()"><span><b id="mbCount">0 items</b> · <span id="mbTotal">₹0</span></span><span style="font-weight:800">View cart →</span></div>
+<div id="mobileBar" class="mobile-bar" onclick="navigate('cart')"><span><b id="mbCount">0 items</b> · <span id="mbTotal">₹0</span></span><span style="font-weight:800">View cart →</span></div>
 </div>
 
-<section id="adminShell" class="admin-shell"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow" style="color:var(--green)">VIMI KITCHEN</div><h2>Admin dashboard</h2><p>Manage orders, products and shop settings.</p></div><div class="no-print" style="display:flex;gap:8px"><button class="btn btn-light" onclick="showCustomer()">View shop</button><button class="btn btn-light" onclick="adminLogout()">Logout</button></div></div>
-<div class="tabs"><button class="tab active" data-tab="orders">Orders</button><button class="tab" data-tab="products">Products</button><button class="tab" data-tab="settings">Settings</button></div>
+<section id="adminShell" class="admin-shell admin-only"><div class="wrap">
+<div id="adminLoginView" class="login-page" hidden><div class="panel login-card"><div class="eyebrow" style="color:var(--green)">VIMI KITCHEN</div><h2>Admin login</h2><p class="sub">Enter your authorized admin phone number and PIN.</p>
+<form onsubmit="adminLogin();return false">
+<div class="field"><label for="loginPhone">Phone number</label><input id="loginPhone" type="tel" maxlength="10" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number"></div>
+<div class="field"><label for="adminPin">Admin PIN</label><input id="adminPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter admin PIN"></div>
+<div id="loginError" class="status"></div><button id="loginBtn" type="submit" class="btn btn-dark" style="width:100%">Login to dashboard</button>
+</form><p style="margin:16px 0 0;font-size:13px"><a href="#/">← Back to shop</a></p></div></div>
+<div id="adminApp" hidden>
+<div class="section-head"><div><div class="eyebrow" style="color:var(--green)">VIMI KITCHEN</div><h2>Admin dashboard</h2><p>Manage orders, products and shop settings.</p></div></div>
+<div class="tabs"><a class="tab active" data-tab="orders" href="#/admin/orders">Orders</a><a class="tab" data-tab="products" href="#/admin/products">Products</a><a class="tab" data-tab="settings" href="#/admin/settings">Settings</a></div>
 
 <div id="tab-orders" class="tab-pane show">
 <div class="filters">
@@ -106,7 +114,7 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:14px;colo
 <div class="field"><label>Slot</label><select id="fSlot"><option value="">All slots</option></select></div>
 <div class="field"><label>Status</label><select id="fStatus"><option value="">All statuses</option></select></div>
 <div class="field" style="flex:1;min-width:160px"><label>Search</label><input id="fSearch" placeholder="Name, phone, order ID"></div>
-<button class="btn btn-light btn-sm" onclick="setDate(0)">Today</button><button class="btn btn-light btn-sm" onclick="setDate(1)">Tomorrow</button><button class="btn btn-light btn-sm" onclick="setDate(null)">Recent (all dates)</button>
+<button class="btn btn-light btn-sm" data-range="upcoming" onclick="setDate('upcoming')">Upcoming</button><button class="btn btn-light btn-sm" data-range="0" onclick="setDate(0)">Today</button><button class="btn btn-light btn-sm" data-range="1" onclick="setDate(1)">Tomorrow</button><button class="btn btn-light btn-sm" data-range="all" onclick="setDate('all')">All (recent)</button>
 <button class="btn btn-dark btn-sm" onclick="loadOrders()">Refresh</button><button class="btn btn-light btn-sm" onclick="exportCsv()">Export CSV</button><button class="btn btn-light btn-sm" onclick="printSheet()">Print</button>
 </div>
 <div class="admin-grid"><div class="stat"><span class="muted">Orders</span><b id="statTotal">0</b></div><div class="stat"><span class="muted">Pending</span><b id="statPending">0</b></div><div class="stat"><span class="muted">Delivered</span><b id="statDelivered">0</b></div><div class="stat"><span class="muted">Order value</span><b id="statRevenue">₹0</b></div><div class="stat"><span class="muted">To collect (unpaid)</span><b id="statUnpaid">₹0</b></div></div>
@@ -157,18 +165,13 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:14px;colo
 </div>
 <button class="btn btn-dark" onclick="saveSettings()">Save settings</button>
 </div>
+</div>
 </div></section>
 
-<div id="loginModal" class="modal-back"><div class="modal"><div class="modal-head"><h2>Admin login</h2><button class="close" onclick="closeModal('loginModal')" aria-label="Close">✕</button></div><p class="sub">Enter your authorized admin phone number and PIN.</p>
-<form onsubmit="adminLogin();return false">
-<div class="field"><label for="loginPhone">Phone number</label><input id="loginPhone" type="tel" maxlength="10" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number"></div>
-<div class="field"><label for="adminPin">Admin PIN</label><input id="adminPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter admin PIN"></div>
-<div id="loginError" class="status"></div><button id="loginBtn" type="submit" class="btn btn-dark" style="width:100%">Login to dashboard</button>
-</form></div></div>
 
-<div id="successModal" class="modal-back"><div class="modal"><div class="modal-head"><h2>Order received! 🎉</h2><button class="close" onclick="closeModal('successModal')" aria-label="Close">✕</button></div><div id="successDetails"></div><div class="row-actions" id="successActions"></div><p class="hint">Your order is saved on this device under "My Orders". To check it from another phone you will need the order ID and access code.</p><button class="btn btn-dark" style="width:100%" onclick="closeModal('successModal')">Done</button></div></div>
+<div id="successModal" class="modal-back shop-only"><div class="modal"><div class="modal-head"><h2>Order received! 🎉</h2><button class="close" onclick="navigate('')" aria-label="Close">✕</button></div><div id="successDetails"></div><div class="row-actions" id="successActions"></div><p class="hint">Your order is saved on this device under "My Orders". To check it from another phone you will need the order ID and access code.</p><button class="btn btn-dark" style="width:100%" onclick="navigate('')">Done</button></div></div>
 
-<div id="ordersModal" class="modal-back"><div class="modal wide"><div class="modal-head"><h2>My orders</h2><button class="close" onclick="closeModal('ordersModal')" aria-label="Close">✕</button></div>
+<div id="ordersModal" class="modal-back shop-only"><div class="modal wide"><div class="modal-head"><h2>My orders</h2><button class="close" onclick="navigate('')" aria-label="Close">✕</button></div>
 <form onsubmit="loadMyOrders();return false" style="display:flex;gap:8px;align-items:end"><div class="field" style="flex:1;margin-bottom:0"><label for="moPhone">Mobile number used for ordering</label><input id="moPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div><button class="btn btn-dark" type="submit" style="margin-bottom:0">Show</button></form>
 <details id="trackBox"><summary>Track an order placed on another device</summary>
 <form onsubmit="trackOrder();return false"><div class="two"><div class="field"><label>Order ID</label><input id="tOrderId" placeholder="VK261209-001" autocapitalize="characters"></div><div class="field"><label>Access code</label><input id="tCode" placeholder="6-digit code" autocapitalize="characters"></div></div>
@@ -179,7 +182,7 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:14px;colo
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<footer><div class="wrap foot"><div><b id="footName">VIMI KITCHEN</b><br>Fresh Food. Stronger You.</div><div>Fresh Chicken · Milk · Eggs<br>Orders are confirmed subject to availability.<span id="footContact"></span></div></div></footer>
+<footer class="shop-only"><div class="wrap foot"><div><b id="footName">VIMI KITCHEN</b><br>Fresh Food. Stronger You.</div><div>Fresh Chicken · Milk · Eggs<br>Orders are confirmed subject to availability.<span id="footContact"></span><br><a class="btn btn-outline btn-sm admin-link" href="#/admin">🔐 Admin login</a></div></div></footer>
 
 <script>
 "use strict";
@@ -203,7 +206,7 @@ const FALLBACK = {
 /* ================== STATE ================== */
 let store = { ...FALLBACK, skew:0, live:false };
 let cart = {}, sel = { date:"", slot:"" }, category = "All", pendingRef = "", placing = false;
-let adminToken = "", adminOrders = [], adminProducts = [], adminSettings = null, lastOrderCount = -1, refreshTimer = null;
+let adminToken = "", adminVerified = false, adminOrders = [], adminProducts = [], adminSettings = null, lastOrderCount = -1, refreshTimer = null, lastPlaced = null;
 
 /* ================== UTILS ================== */
 const $ = id => document.getElementById(id);
@@ -406,7 +409,10 @@ async function placeOrder(){
    <div class="code-box"><div><small class="muted">Access code</small><br><b>${esc(o.accessCode)}</b></div><button class="btn btn-light btn-sm" data-copy="${esc(o.accessCode)}">Copy</button></div>
    <p><b>Delivery:</b> ${fmtFullDate(o.deliveryDate)} · ${esc(o.slotLabel)} ${fmtTime(o.slotTime)}<br><b>To pay on delivery:</b> ${money(o.total)}</p>`;
   $("successActions").innerHTML = s.whatsapp ? `<a class="btn btn-primary" target="_blank" rel="noopener" href="${esc(waLink(s.whatsapp, `Hi ${s.shopName}, I placed order ${o.orderId} for ${fmtFullDate(o.deliveryDate)} ${o.slotLabel} (${fmtTime(o.slotTime)}). Total ${money(o.total)}.`))}" style="text-decoration:none">Send on WhatsApp</a>` : "";
-  openModal("successModal");
+  const trackUrl = trackLink(o.orderId, o.accessCode, phone);
+  $("successActions").innerHTML += `<button class="btn btn-light" data-copy="${esc(trackUrl)}">Copy tracking link</button>`;
+  lastPlaced = o;
+  navigate("order/" + encodeURIComponent(o.orderId));
   showStatus("orderStatus", "Order placed successfully!", "ok");
   loadStore();
  } catch(e){
@@ -416,16 +422,42 @@ async function placeOrder(){
 }
 
 /* ================== MY ORDERS ================== */
-function openMyOrders(){
- const p = cleanPhone($("phone").value) || (ls.get("vimi_customer", {}).phone || "");
- $("moPhone").value = p; $("moList").innerHTML = ""; hideStatus("moStatus");
+function trackLink(id, code, phone){ return location.origin + location.pathname + "#/track?" + new URLSearchParams({ id, code, phone }); }
+function showMyOrders(phoneParam){
+ const p = cleanPhone(phoneParam || "") || cleanPhone($("phone").value) || (ls.get("vimi_customer", {}).phone || "");
+ closeModal("successModal");
+ $("moPhone").value = p; $("moList").innerHTML = ""; hideStatus("moStatus"); $("trackBox").open = false;
  openModal("ordersModal");
  if(validPhone(p)) loadMyOrders();
+}
+function showTrack(q){
+ closeModal("successModal");
+ const phone = cleanPhone(q.get("phone") || "") || cleanPhone($("phone").value) || (ls.get("vimi_customer", {}).phone || "");
+ $("moPhone").value = phone; $("tOrderId").value = (q.get("id") || "").toUpperCase(); $("tCode").value = (q.get("code") || "").toUpperCase();
+ $("moList").innerHTML = ""; hideStatus("moStatus"); $("trackBox").open = true;
+ openModal("ordersModal");
+ if(validPhone(phone) && $("tOrderId").value && $("tCode").value) trackOrder();
+}
+function findSavedRef(orderId){
+ try {
+  for(let i = 0; i < localStorage.length; i++){
+   const k = localStorage.key(i); if(!k || !k.startsWith("vimi_orders_")) continue;
+   const r = ls.get(k, []).find(x => x.orderId === orderId); if(r) return { ...r, phone: k.slice(12) };
+  }
+ } catch {}
+ return null;
+}
+function showOrderRoute(id){
+ id = String(id || "").toUpperCase();
+ if(lastPlaced && lastPlaced.orderId === id){ closeModal("ordersModal"); openModal("successModal"); return; }
+ const ref = findSavedRef(id);
+ navigate("track?" + new URLSearchParams(ref ? { id, code: ref.accessCode, phone: ref.phone } : { id }), true);
 }
 async function loadMyOrders(){
  const phone = cleanPhone($("moPhone").value);
  hideStatus("moStatus");
  if(!validPhone(phone)) return showStatus("moStatus", "Enter a valid 10-digit mobile number.");
+ if(parseHash().parts[0] === "my-orders") history.replaceState(null, "", "#/my-orders?" + new URLSearchParams({ phone }));
  const saved = ls.get("vimi_orders_" + phone, []);
  if(!saved.length){ $("moList").innerHTML = ""; $("trackBox").open = true; return showStatus("moStatus", "No orders saved on this device for this number. Use “Track an order” with your order ID and access code."); }
  $("moList").innerHTML = "<p class='muted'>Loading your orders…</p>";
@@ -444,6 +476,7 @@ async function trackOrder(){
   await api(`/orders/${encodeURIComponent(orderId)}?phone=${encodeURIComponent(phone)}&accessCode=${encodeURIComponent(code)}`);
   saveOrderRef(phone, orderId, code);
   $("tOrderId").value = ""; $("tCode").value = ""; $("trackBox").open = false;
+  history.replaceState(null, "", "#/my-orders?" + new URLSearchParams({ phone }));
   await loadMyOrders();
   toast("Order found and saved to this device");
  } catch(e){ showStatus("moStatus", e.message); }
@@ -472,60 +505,97 @@ function reorder(orderId){
  let added = 0, missing = 0;
  for(const i of o.items){ const p = store.products.find(x => x.id === i.productId && x.active !== false && x.stock !== 0); if(p){ cart[p.id] = Math.min((cart[p.id] || 0) + i.quantity, p.maxPerOrder || 50, p.stock ?? Infinity); added++; } else missing++; }
  ls.set("vimi_cart", cart); pendingRef = ""; renderProducts(); renderCart();
- closeModal("ordersModal"); scrollToOrder();
+ navigate("cart");
  toast(added ? `Added ${added} item(s) to cart` + (missing ? ` · ${missing} unavailable` : "") : "These items are not available right now", added ? "" : "err");
 }
-function scrollToOrder(){ showCustomer(); $("orderSection").scrollIntoView({ behavior: "smooth" }); }
+function scrollToOrder(){ navigate("cart"); }
+function openMyOrders(){ navigate("my-orders"); }
 
 /* ================== ADMIN ================== */
-function showAdmin(){ $("customerShell").classList.add("hide"); $("adminShell").classList.add("show"); window.scrollTo(0, 0); }
-function showCustomer(){ $("adminShell").classList.remove("show"); $("customerShell").classList.remove("hide"); }
-function adminEntry(){
- if(adminToken){ api("/admin/me").then(() => { showAdmin(); loadAdmin(); }).catch(() => { adminToken = ""; ls.del("vimi_admin_token"); adminEntry(); }); return; }
- $("loginPhone").value = ""; $("adminPin").value = ""; hideStatus("loginError"); openModal("loginModal"); setTimeout(() => $("loginPhone").focus(), 50);
+function showLogin(next){
+ $("adminApp").hidden = true; $("adminLoginView").hidden = false; $("logoutBtn").hidden = true;
+ const want = "admin/login" + (next && next !== "login" ? "?next=" + encodeURIComponent(next) : "");
+ if(location.hash !== "#/" + want) history.replaceState(null, "", "#/" + want);
+ hideStatus("loginError"); $("adminPin").value = "";
+ setTimeout(() => ($("loginPhone").value ? $("adminPin") : $("loginPhone")).focus(), 50);
 }
 async function adminLogin(){
  const phone = cleanPhone($("loginPhone").value), pin = $("adminPin").value;
  if(!validPhone(phone)) return showStatus("loginError", "Enter a valid 10-digit mobile number.");
  if(!pin) return showStatus("loginError", "Enter your PIN.");
  $("loginBtn").disabled = true;
- try { const r = await api("/admin/login", { method: "POST", body: JSON.stringify({ phone, pin }) }); adminToken = r.token; ls.set("vimi_admin_token", adminToken); closeModal("loginModal"); showAdmin(); loadAdmin(); }
+ try {
+  const r = await api("/admin/login", { method: "POST", body: JSON.stringify({ phone, pin }) });
+  adminToken = r.token; adminVerified = true; ls.set("vimi_admin_token", adminToken); $("adminPin").value = "";
+  const next = parseHash().q.get("next");
+  navigate("admin/" + (["orders","products","settings"].includes(next) ? next : "orders"), true);
+ }
  catch(e){ showStatus("loginError", e.message); }
  finally { $("loginBtn").disabled = false; }
 }
-function adminLogout(){ adminToken = ""; ls.del("vimi_admin_token"); clearInterval(refreshTimer); refreshTimer = null; showCustomer(); if(location.hash) history.replaceState(null, "", location.pathname + location.search); }
-function handleAdminError(e){ if(e.status === 401){ adminLogout(); toast(e.message, "err"); adminEntry(); } else toast(e.message, "err"); }
-function switchTab(name){
- document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
- document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("show", p.id === "tab-" + name));
- if(name === "products") loadAdminProducts(); if(name === "settings") loadAdminSettings();
+function clearAdminSession(){ adminToken = ""; adminVerified = false; adminSettings = null; adminOrders = []; lastOrderCount = -1; ls.del("vimi_admin_token"); clearInterval(refreshTimer); refreshTimer = null; }
+function adminLogout(){ clearAdminSession(); toast("Logged out"); navigate("admin/login"); }
+function handleAdminError(e){
+ if(e.status === 401){ const tab = parseHash().parts[1]; clearAdminSession(); toast(e.message, "err"); showLogin(tab); }
+ else toast(e.message, "err");
 }
-async function loadAdmin(){
- if(!$("fDate").value && !$("fDate").dataset.all) $("fDate").value = istToday();
- try { const r = await api("/admin/settings"); adminSettings = r.settings; fillSlotFilter(); } catch(e){ return handleAdminError(e); }
+async function routeAdmin(tab, q){
+ if(!adminToken) return showLogin(tab);
+ if(tab === "login" || !tab) return navigate("admin/" + (["orders","products","settings"].includes(q.get("next")) ? q.get("next") : "orders"), true);
+ if(!["orders","products","settings"].includes(tab)) return navigate("admin/orders", true);
+ if(!adminVerified){ try { await api("/admin/me"); adminVerified = true; } catch(e){ return handleAdminError(e); } }
+ $("adminLoginView").hidden = true; $("adminApp").hidden = false; $("logoutBtn").hidden = false;
+ document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+ document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("show", p.id === "tab-" + tab));
+ if(tab === "products") return loadAdminProducts();
+ if(tab === "settings") return loadAdminSettings();
+ if(!adminSettings){ try { adminSettings = (await api("/admin/settings")).settings; fillSlotFilter(); } catch(e){ return handleAdminError(e); } }
+ applyOrderQuery(q);
  await loadOrders();
- clearInterval(refreshTimer);
- refreshTimer = setInterval(() => { if(document.visibilityState === "visible" && $("adminShell").classList.contains("show") && $("tab-orders").classList.contains("show")) loadOrders(true); }, 60000);
+ if(!refreshTimer) refreshTimer = setInterval(() => { if(document.visibilityState === "visible" && document.body.dataset.view === "admin" && !$("adminApp").hidden && $("tab-orders").classList.contains("show")) loadOrders(true); }, 60000);
+}
+function applyOrderQuery(q){
+ const f = $("fDate"), date = q.get("date") || "";
+ if(/^\d{4}-\d{2}-\d{2}$/.test(date)){ f.value = date; delete f.dataset.mode; }
+ else { f.value = ""; f.dataset.mode = q.get("range") === "all" ? "all" : "upcoming"; }
+ $("fSlot").value = q.get("slot") || ""; if($("fSlot").value !== (q.get("slot") || "")) $("fSlot").value = "";
+ $("fStatus").value = STATUSES.includes(q.get("status")) ? q.get("status") : "";
+ $("fSearch").value = q.get("q") || "";
+}
+function syncOrderUrl(){
+ const f = $("fDate"), p = new URLSearchParams();
+ if(f.value) p.set("date", f.value); else p.set("range", f.dataset.mode || "upcoming");
+ if($("fSlot").value) p.set("slot", $("fSlot").value);
+ if($("fStatus").value) p.set("status", $("fStatus").value);
+ if($("fSearch").value.trim()) p.set("q", $("fSearch").value.trim());
+ history.replaceState(null, "", "#/admin/orders?" + p);
 }
 function fillSlotFilter(){
  const cur = $("fSlot").value;
  $("fSlot").innerHTML = `<option value="">All slots</option>` + (adminSettings?.slots || []).map(s => `<option value="${esc(s.id)}">${esc(s.label)} ${fmtTime(s.time)}</option>`).join("");
  $("fSlot").value = cur;
 }
-function setDate(offset){
- if(offset === null){ $("fDate").value = ""; $("fDate").dataset.all = "1"; }
- else { $("fDate").value = addDays(istToday(), offset); delete $("fDate").dataset.all; }
- loadOrders();
+function setDate(v){
+ const f = $("fDate");
+ if(v === "upcoming" || v === "all"){ f.value = ""; f.dataset.mode = v; }
+ else { f.value = addDays(istToday(), v); delete f.dataset.mode; }
+ syncOrderUrl(); loadOrders();
+}
+function markRange(){
+ const f = $("fDate"), t = istToday();
+ const key = f.dataset.mode || (f.value === t ? "0" : f.value === addDays(t, 1) ? "1" : "");
+ document.querySelectorAll("[data-range]").forEach(b => { const on = b.dataset.range === key; b.classList.toggle("btn-dark", on); b.classList.toggle("btn-light", !on); });
 }
 async function loadOrders(silent){
- const date = $("fDate").value;
- const qs = new URLSearchParams(date ? { date, limit: "1000" } : { limit: "300" });
+ const date = $("fDate").value, mode = date ? "date" : ($("fDate").dataset.mode || "upcoming");
+ const qs = new URLSearchParams(mode === "date" ? { date, limit: "1000" } : mode === "upcoming" ? { from: istToday(), limit: "1000" } : { limit: "300" });
+ markRange();
  try {
   const r = await api("/admin/orders?" + qs);
   if(silent && lastOrderCount >= 0 && r.total > lastOrderCount) toast(`🔔 ${r.total - lastOrderCount} new order(s)`);
   lastOrderCount = r.total;
-  adminOrders = r.orders;
-  $("ordersMeta").textContent = `${r.orders.length} of ${r.total} order(s) ${date ? "for " + fmtFullDate(date) : "(most recent first)"} · updated ${new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}`;
+  adminOrders = mode === "all" ? r.orders : r.orders.sort((a, b) => (a.deliveryDate + (a.slotTime || "")).localeCompare(b.deliveryDate + (b.slotTime || "")) || a.createdAt.localeCompare(b.createdAt));
+  $("ordersMeta").textContent = `${r.orders.length} of ${r.total} order(s) ${mode === "date" ? "for " + fmtFullDate(date) : mode === "upcoming" ? "from today onwards (earliest delivery first)" : "(most recently placed first)"} · updated ${new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}`;
   renderAdminOrders();
  } catch(e){ handleAdminError(e); }
 }
@@ -638,7 +708,7 @@ async function saveSettings(){
 
 /* ================== EVENTS ================== */
 document.addEventListener("click", e => {
- const t = e.target.closest("[data-inc],[data-dec],[data-cat],[data-date],[data-slot],[data-copy],[data-cancel],[data-reorder],[data-save],[data-del],.tab");
+ const t = e.target.closest("[data-inc],[data-dec],[data-cat],[data-date],[data-slot],[data-copy],[data-cancel],[data-reorder],[data-save],[data-del]");
  if(!t) return;
  if(t.dataset.inc) changeQty(t.dataset.inc, 1);
  else if(t.dataset.dec) changeQty(t.dataset.dec, -1);
@@ -650,22 +720,59 @@ document.addEventListener("click", e => {
  else if(t.dataset.reorder) reorder(t.dataset.reorder);
  else if(t.dataset.save) saveProduct(t.dataset.save);
  else if(t.dataset.del) deleteProduct(t.dataset.del);
- else if(t.classList.contains("tab")) switchTab(t.dataset.tab);
+});
+document.addEventListener("click", e => {
+ const a = e.target.closest('a[href^="#/"]');
+ if(!a || e.ctrlKey || e.metaKey || e.shiftKey || a.target === "_blank") return;
+ e.preventDefault(); navigate(a.getAttribute("href").slice(2));
 });
 $("adminOrders").addEventListener("change", e => {
  const t = e.target;
  if(t.dataset.status) updateOrder(t.dataset.status, { status: t.value });
  else if(t.dataset.pay) updateOrder(t.dataset.pay, { paymentStatus: t.value });
 });
-["fSlot","fStatus"].forEach(id => $(id).addEventListener("change", renderAdminOrders));
-$("fSearch").addEventListener("input", renderAdminOrders);
-$("fDate").addEventListener("change", () => { delete $("fDate").dataset.all; loadOrders(); });
+["fSlot","fStatus"].forEach(id => $(id).addEventListener("change", () => { syncOrderUrl(); renderAdminOrders(); }));
+$("fSearch").addEventListener("input", () => { syncOrderUrl(); renderAdminOrders(); });
+$("fDate").addEventListener("change", () => { delete $("fDate").dataset.mode; if(!$("fDate").value) $("fDate").dataset.mode = "upcoming"; syncOrderUrl(); loadOrders(); });
 ["phone","customerName","address","landmark"].forEach(id => $(id).addEventListener("change", saveCustomer));
 $("phone").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
-document.addEventListener("keydown", e => { if(e.key === "Escape") ["loginModal","successModal","ordersModal"].forEach(closeModal); });
-document.querySelectorAll(".modal-back").forEach(m => m.addEventListener("click", e => { if(e.target === m) m.classList.remove("show"); }));
-window.addEventListener("hashchange", () => { if(location.hash === "#admin") adminEntry(); });
-document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && !$("customerShell").classList.contains("hide")) loadStore(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && document.querySelector(".modal-back.show")) navigate(""); });
+document.querySelectorAll(".modal-back").forEach(m => m.addEventListener("click", e => { if(e.target === m) navigate(""); }));
+window.addEventListener("hashchange", route);
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && document.body.dataset.view === "shop") loadStore(); });
+
+/* ================== ROUTER ==================
+   Shop:  #/   #/cart   #/my-orders?phone=   #/track?id=&code=&phone=   #/order/<ORDER-ID>
+   Admin: #/admin   #/admin/login   #/admin/orders?range=upcoming|all&date=&slot=&status=&q=   #/admin/products   #/admin/settings */
+function parseHash(){
+ const h = location.hash.replace(/^#\/?/, ""), i = h.indexOf("?");
+ const path = (i < 0 ? h : h.slice(0, i)).replace(/\/+$/, "");
+ return { parts: path.split("/").filter(Boolean).map(x => { try { return decodeURIComponent(x); } catch { return x; } }), q: new URLSearchParams(i < 0 ? "" : h.slice(i + 1)) };
+}
+function navigate(path, replace){
+ const url = "#/" + path;
+ if(replace){ history.replaceState(null, "", url); route(); }
+ else if(location.hash === url) route();
+ else location.hash = url;
+}
+function setView(v){
+ if(document.body.dataset.view !== v) window.scrollTo(0, 0);
+ document.body.dataset.view = v;
+ $("brandLink").setAttribute("href", v === "admin" ? "#/admin" : "#/");
+ document.title = v === "admin" ? "Admin · " + (store.settings.shopName || "VIMI KITCHEN") : (store.settings.shopName || "VIMI KITCHEN") + " | Fresh Food. Stronger You.";
+}
+function route(){
+ if(location.hash === "#admin") return navigate("admin", true);   // old bookmark
+ const { parts, q } = parseHash(), [a, b] = parts;
+ if(a === "admin"){ ["successModal","ordersModal"].forEach(closeModal); setView("admin"); return routeAdmin(b, q); }
+ setView("shop");
+ if(!a || a === "shop"){ ["successModal","ordersModal"].forEach(closeModal); return; }
+ if(a === "cart"){ ["successModal","ordersModal"].forEach(closeModal); return setTimeout(() => $("orderSection").scrollIntoView({ behavior: "smooth" }), 30); }
+ if(a === "my-orders") return showMyOrders(q.get("phone"));
+ if(a === "track") return showTrack(q);
+ if(a === "order" && b) return showOrderRoute(b);
+ navigate("", true);
+}
 
 /* ================== INIT ================== */
 $("fStatus").innerHTML = `<option value="">All statuses</option>` + STATUSES.map(s => `<option>${s}</option>`).join("");
@@ -674,9 +781,8 @@ adminToken = ls.get("vimi_admin_token", "") || "";
 loadCustomer();
 renderAll();
 loadStore();
-setInterval(() => { if(!$("customerShell").classList.contains("hide")){ renderSchedule(); renderCart(); } }, 30000);
-// Admin is intentionally not linked from the public navigation. Open it with #admin at the end of the URL.
-if(location.hash === "#admin") adminEntry();
+setInterval(() => { if(document.body.dataset.view === "shop"){ renderSchedule(); renderCart(); } }, 30000);
+route();
 </script>
 </body>
 </html>
