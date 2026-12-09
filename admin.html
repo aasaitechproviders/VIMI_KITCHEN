@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0F3B26">
+<meta name="robots" content="noindex">
+<title>Admin | VIMI KITCHEN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d9f26b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23123b2a'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="admin">
+<header><div class="wrap nav">
+<a class="brand" href="#/orders"><span class="mark" id="brandMark">V</span><span><strong id="brandName">VIMI KITCHEN</strong><small id="brandTag">Admin</small></span></a>
+<div class="nav-actions"><span class="admin-pill">ADMIN</span><a class="btn btn-outline" href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span><span class="wide-only">View </span>shop</span></a><button id="logoutBtn" class="btn btn-primary" hidden><svg class="ico" aria-hidden="true"><use href="#i-logout"/></svg><span class="wide-only">Logout</span></button></div>
+</div></header>
+
+<section class="admin-shell"><div class="wrap">
+
+<div id="loginView" class="login-page" hidden><div class="panel login-card">
+<h2 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Admin login</h2><p class="sub">Enter your authorized admin phone number and PIN.</p>
+<form id="loginForm">
+<div class="field"><label for="loginPhone">Phone number</label><input id="loginPhone" type="tel" maxlength="10" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number"></div>
+<div class="field"><label for="adminPin">Admin PIN</label><input id="adminPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter admin PIN"></div>
+<div id="loginError" class="status"></div><button id="loginBtn" type="submit" class="btn btn-dark" style="width:100%">Login to dashboard</button>
+</form><p style="margin:16px 0 0;font-size:13px"><a href="index.html">Back to shop</a></p></div></div>
+
+<div id="app" hidden>
+<div class="section-head"><div><h2>Admin dashboard</h2><p>Manage orders, products, the storefront and shop settings.</p></div></div>
+<nav class="tabs">
+<a class="tab" data-tab="orders" href="#/orders"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>Orders</a>
+<a class="tab" data-tab="products" href="#/products"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Products</a>
+<a class="tab" data-tab="storefront" href="#/storefront"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg>Storefront</a>
+<a class="tab" data-tab="settings" href="#/settings"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a>
+</nav>
+
+<!-- ORDERS -->
+<div id="tab-orders" class="tab-pane">
+<div class="filters">
+<div class="field"><label for="fDate">Delivery date</label><input id="fDate" type="date"></div>
+<div class="field"><label for="fSlot">Slot</label><select id="fSlot"><option value="">All slots</option></select></div>
+<div class="field"><label for="fStatus">Status</label><select id="fStatus"></select></div>
+<div class="field" style="flex:1;min-width:160px"><label for="fSearch">Search</label><input id="fSearch" placeholder="Name, phone, order ID"></div>
+<button class="btn btn-light btn-sm" data-range="upcoming">Upcoming</button><button class="btn btn-light btn-sm" data-range="0">Today</button><button class="btn btn-light btn-sm" data-range="1">Tomorrow</button><button class="btn btn-light btn-sm" data-range="all">All (recent)</button>
+</div>
+<div class="filters">
+<button class="btn btn-dark btn-sm" id="refreshBtn"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button><button class="btn btn-light btn-sm" id="csvBtn"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Export CSV</button><button class="btn btn-light btn-sm" id="printBtn"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+</div>
+<div class="admin-grid"><div class="stat"><span class="muted">Orders</span><b id="statTotal">0</b></div><div class="stat"><span class="muted">Pending</span><b id="statPending">0</b></div><div class="stat"><span class="muted">Delivered</span><b id="statDelivered">0</b></div><div class="stat"><span class="muted">Order value</span><b id="statRevenue">₹0</b></div><div class="stat"><span class="muted">To collect (unpaid)</span><b id="statUnpaid">₹0</b></div></div>
+<h3 style="margin:0 0 8px">Packing list <span class="muted" style="font-size:13px;font-weight:500">(excludes cancelled)</span></h3>
+<div id="packList" class="pack"></div>
+<div class="table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Delivery</th><th>Items</th><th>Total / Payment</th><th>Status</th></tr></thead><tbody id="adminOrders"></tbody></table></div>
+<p class="muted" style="font-size:12px" id="ordersMeta"></p>
+</div>
+
+<!-- PRODUCTS -->
+<div id="tab-products" class="tab-pane">
+<div class="panel" style="margin-bottom:16px"><h3 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add a product</h3><p class="sub">Leave stock empty for unlimited. For the picture, paste an https:// photo link or a file you uploaded to your site (for example img/paneer.jpg). Without a picture the shop shows a drawing for chicken, milk and eggs, or the emoji.</p>
+<div class="grid-form" id="newProductForm"></div>
+<button class="btn btn-dark" id="addProductBtn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add product</button>
+</div>
+<div id="adminProducts" class="pcards"></div>
+</div>
+
+<!-- STOREFRONT -->
+<div id="tab-storefront" class="tab-pane">
+<div class="panel" style="margin-bottom:16px"><h3 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg>Brand</h3><p class="sub">Name, tagline, logo and colours used on the shop and in this admin.</p>
+<div class="grid-form">
+<div class="field"><label for="c_shopName">Shop name</label><input id="c_shopName" maxlength="40"></div>
+<div class="field"><label for="c_tagline">Tagline</label><input id="c_tagline" maxlength="60"></div>
+<div class="field full"><label for="c_logoUrl">Logo image (optional, square works best)</label><div class="img-field"><input id="c_logoUrl" maxlength="500" placeholder="img/logo.png or https://…" data-preview="p_logo"><img id="p_logo" class="img-prev" alt=""></div></div>
+</div>
+<div class="colors"><div class="field"><label for="c_brand">Brand colour (header, buttons, hero)</label><input id="c_brand" type="color"></div><div class="field"><label for="c_accent">Accent colour (highlights)</label><input id="c_accent" type="color"></div></div>
+</div>
+
+<div class="panel" style="margin-bottom:16px"><h3 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg>Hero (top of the shop)</h3><p class="sub">The big photo and headline customers see first.</p>
+<div class="grid-form">
+<div class="field full"><label for="c_heroImageUrl">Hero photo</label><div class="img-field"><input id="c_heroImageUrl" maxlength="500" placeholder="img/hero.jpg or https://…" data-preview="p_hero"><img id="p_hero" class="img-prev" alt=""></div></div>
+<div class="field"><label for="c_heroImageCredit">Photo credit text (optional)</label><input id="c_heroImageCredit" maxlength="80"></div>
+<div class="field"><label for="c_heroImageCreditUrl">Photo credit link (optional)</label><input id="c_heroImageCreditUrl" maxlength="300" placeholder="https://…"></div>
+<div class="field"><label for="c_heroKicker">Small line above the headline</label><input id="c_heroKicker" maxlength="60"></div>
+<div class="field"><label for="c_heroTitle">Headline</label><input id="c_heroTitle" maxlength="80"></div>
+<div class="field full"><label for="c_heroSubtitle">Text under the headline</label><textarea id="c_heroSubtitle" rows="2" maxlength="260"></textarea></div>
+<div class="field"><label for="c_ctaPrimary">Main button text</label><input id="c_ctaPrimary" maxlength="30"></div>
+<div class="field"><label for="c_ctaSecondary">Second button text</label><input id="c_ctaSecondary" maxlength="30"></div>
+</div></div>
+
+<div class="panel" style="margin-bottom:16px"><h3 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Products section</h3>
+<div class="grid-form">
+<div class="field"><label for="c_productsTitle">Section title</label><input id="c_productsTitle" maxlength="60"></div>
+<div class="field"><label for="c_proteinCardTitle">Protein card title</label><input id="c_proteinCardTitle" maxlength="40"></div>
+<div class="field full"><label for="c_productsSubtitle">Section text</label><input id="c_productsSubtitle" maxlength="200"></div>
+<div class="field full"><label class="check"><input id="c_showProtein" type="checkbox"> Show protein figures (product badges, hero card, cart total)</label></div>
+</div></div>
+
+<div class="panel" style="margin-bottom:16px"><h3 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>How ordering works</h3><p class="sub">Up to 4 steps. Leave a step title empty to remove it. Remove all titles to hide the section.</p>
+<div class="field"><label for="c_howTitle">Section title</label><input id="c_howTitle" maxlength="60"></div>
+<div id="stepsEditor"></div>
+</div>
+
+<div class="panel" style="margin-bottom:16px"><h3 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Footer and contact</h3><p class="sub">Phone and WhatsApp numbers are in the Settings tab.</p>
+<div class="grid-form">
+<div class="field full"><label for="c_footerText">Footer note</label><input id="c_footerText" maxlength="200"></div>
+<div class="field"><label for="c_address">Shop address / area</label><input id="c_address" maxlength="200"></div>
+<div class="field"><label for="c_instagram">Instagram link</label><input id="c_instagram" maxlength="300" placeholder="https://instagram.com/…"></div>
+</div></div>
+<div class="save-bar"><a class="btn btn-light" href="index.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>Open shop</a><button class="btn btn-dark" id="saveStorefrontBtn"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Save storefront</button></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="tab-settings" class="tab-pane">
+<div class="panel" style="margin-bottom:16px"><h3 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>Orders and contact</h3><p class="sub">Changes apply to the shop immediately after saving.</p>
+<div class="grid-form">
+<div class="field full"><label class="check"><input id="s_storeOpen" type="checkbox"> Shop is open for orders</label></div>
+<div class="field full"><label for="s_closedMessage">Message when closed</label><input id="s_closedMessage" maxlength="200"></div>
+<div class="field full"><label for="s_announcement">Announcement banner (optional)</label><input id="s_announcement" maxlength="200" placeholder="e.g. Sunday special: country chicken available"></div>
+<div class="field"><label for="s_whatsapp">WhatsApp number</label><input id="s_whatsapp" inputmode="numeric" placeholder="9876543210"></div>
+<div class="field"><label for="s_supportPhone">Support phone (shown in footer)</label><input id="s_supportPhone" maxlength="20"></div>
+<div class="field"><label for="s_deliveryFee">Delivery fee (₹)</label><input id="s_deliveryFee" type="number" min="0"></div>
+<div class="field"><label for="s_freeDeliveryAbove">Free delivery above (₹, 0 = never)</label><input id="s_freeDeliveryAbove" type="number" min="0"></div>
+<div class="field"><label for="s_minOrder">Minimum order (₹, 0 = none)</label><input id="s_minOrder" type="number" min="0"></div>
+<div class="field"><label for="s_bookingDays">Booking window (days incl. today)</label><input id="s_bookingDays" type="number" min="1" max="30"></div>
+</div></div>
+<div class="panel" style="margin-bottom:16px"><h3 class="sec-title"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Delivery slots</h3><p class="sub">Time is 24h IST. Cutoff = minutes before delivery when the slot stops taking orders (120 = 2 hours). Capacity 0 = unlimited orders per slot.</p>
+<div id="slotEditor"></div>
+<button class="btn btn-light btn-sm" style="margin-top:10px" id="addSlotBtn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add slot</button>
+</div>
+<div class="save-bar"><button class="btn btn-dark" id="saveSettingsBtn"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Save settings</button></div>
+</div>
+</div>
+</div></section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

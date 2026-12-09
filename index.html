@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0F3B26">
+<meta name="description" content="Fresh chicken, milk and eggs for gym-goers, delivered in a morning or evening slot. See the protein in your basket. Pay on delivery.">
+<title>VIMI KITCHEN | Fresh Food. Stronger You.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d9f26b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23123b2a'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="shop">
+<header><div class="wrap nav">
+<a class="brand" href="#/"><span class="mark" id="brandMark">V</span><span><strong id="brandName">VIMI KITCHEN</strong><small id="brandTag">Fresh Food. Stronger You.</small></span></a>
+<div class="nav-actions">
+<a class="btn btn-outline" href="#/my-orders"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg><span><span class="wide-only">My </span>Orders</span></a>
+<a class="btn btn-primary" href="#/cart"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><span><span class="wide-only">Order Now</span><span class="narrow-only">Cart</span></span><span id="navCount" class="count-badge" style="display:none">0</span></a>
+</div>
+</div></header>
+
+<div id="notice" class="notice"></div>
+
+<section class="hero">
+<img class="hero-photo" id="heroPhoto" alt="" decoding="async" fetchpriority="high" hidden>
+<div class="hero-shade"></div>
+<a class="photo-credit" id="photoCredit" target="_blank" rel="noopener" hidden></a>
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="hero-tamil" id="heroKicker" lang="ta"></p>
+<h1 id="heroTitle">Real food for real gains</h1>
+<p class="hero-sub" id="heroSub"></p>
+<div class="hero-actions"><a class="btn btn-primary btn-lg" id="ctaPrimary" href="#/products">Start your order</a><a class="btn btn-ghost btn-lg" id="ctaSecondary" href="#/my-orders">Track an order</a></div>
+<ul class="hero-facts" id="heroFacts"></ul>
+</div>
+<aside class="stack-card" id="stackCard" aria-label="Protein per pack" hidden></aside>
+</div>
+<div class="slots" id="heroSlots" aria-label="Delivery slots"></div>
+</div>
+</section>
+
+<main class="wrap">
+<section id="productsSection"><div class="section-head"><div><h2 id="productsTitle">Stock up on protein</h2><p id="productsSub"></p></div></div>
+<div id="categories" class="chips"></div>
+<div id="products" class="products"></div>
+</section>
+
+<section class="how" aria-labelledby="howTitle"><h2 id="howTitle">How ordering works</h2><ol class="how-steps" id="howSteps"></ol></section>
+
+<section class="order-area" id="orderSection">
+<div class="panel"><h2><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Your delivery details</h2><p class="sub">We save these on this device so you can order faster next time.</p>
+<div class="two"><div class="field"><label for="phone">Mobile number *</label><input id="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number"></div>
+<div class="field"><label for="customerName">Your name *</label><input id="customerName" autocomplete="name" maxlength="60" placeholder="Enter your name"></div></div>
+<div class="field"><label for="address">Delivery address *</label><textarea id="address" rows="2" maxlength="300" autocomplete="street-address" placeholder="House / flat no, street, area"></textarea></div>
+<div class="two"><div class="field"><label for="landmark">Landmark</label><input id="landmark" maxlength="120" placeholder="Near…"></div>
+<div class="field"><label for="note">Order note</label><input id="note" maxlength="300" placeholder="Any special instructions"></div></div>
+<div class="field"><span class="label">Delivery date *</span><div id="dateChips" class="date-chips"></div></div>
+<div class="field"><span class="label">Delivery slot *</span><div id="slotCards" class="slot-cards"></div></div>
+<div class="hint" id="cutoffHint">Loading delivery slots…</div>
+</div>
+<div class="panel sticky"><h2><svg class="ico" aria-hidden="true"><use href="#i-basket"/></svg>Your cart <span id="cartCount" class="tag">0 items</span></h2><p class="sub">Review your selected products.</p>
+<div id="cartItems"><p class="muted">Your cart is empty. Add products to get started.</p></div>
+<div class="protein-total" id="proteinTotal" hidden><span>Protein in this basket</span><b id="proteinG">≈0 g</b></div>
+<div class="bill"><div class="bill-row"><span>Items total</span><span id="billSubtotal">₹0</span></div><div class="bill-row"><span>Delivery</span><span id="billDelivery">Free</span></div>
+<div class="total"><span>To pay</span><span id="cartTotal">₹0</span></div></div>
+<div id="cartHint"></div>
+<div id="orderStatus" class="status"></div>
+<button id="placeBtn" class="btn btn-dark" style="width:100%" onclick="placeOrder()">Place order</button>
+<p class="muted" style="font-size:12px;margin-bottom:0">No online payment. Pay by cash or UPI when your order is delivered.</p>
+</div>
+</section>
+</main>
+
+<div id="mobileBar" class="mobile-bar"><span><b id="mbCount">0 items</b> · <span id="mbTotal">₹0</span></span><span style="font-weight:800;display:inline-flex;gap:6px;align-items:center"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>View cart</span></div>
+
+<div id="successModal" class="modal-back"><div class="modal"><div class="modal-head"><h2>Order received</h2><button class="close" data-close aria-label="Close">✕</button></div><div id="successDetails"></div><div class="row-actions" id="successActions"></div><p class="hint">Your order is saved on this device under "My Orders". To check it from another phone you will need the order ID and access code.</p><button class="btn btn-dark" style="width:100%" data-close>Done</button></div></div>
+
+<div id="ordersModal" class="modal-back"><div class="modal wide"><div class="modal-head"><h2>My orders</h2><button class="close" data-close aria-label="Close">✕</button></div>
+<form id="moForm" style="display:flex;gap:8px;align-items:end"><div class="field" style="flex:1;margin-bottom:0"><label for="moPhone">Mobile number used for ordering</label><input id="moPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div><button class="btn btn-dark" type="submit" style="margin-bottom:0">Show</button></form>
+<details id="trackBox"><summary>Track an order placed on another device</summary>
+<form id="trackForm"><div class="two"><div class="field"><label for="tOrderId">Order ID</label><input id="tOrderId" placeholder="VK261209-001" autocapitalize="characters"></div><div class="field"><label for="tCode">Access code</label><input id="tCode" placeholder="6-digit code" autocapitalize="characters"></div></div>
+<button class="btn btn-light" type="submit">Find order</button></form></details>
+<div id="moStatus" class="status"></div>
+<div id="moList"></div>
+</div></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer><div class="wrap foot">
+<div class="foot-brand"><b id="footName">VIMI KITCHEN</b><p id="footTagline"></p><p id="footText" class="muted" style="color:#a9c2b2"></p></div>
+<div><ul class="foot-list" id="footContact"></ul><a class="btn btn-outline btn-sm admin-link" href="admin.html"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Admin login</a></div>
+</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
